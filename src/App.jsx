@@ -312,8 +312,8 @@ function AdventCalendar({ config }) {
 
       {toast && (
         <div key={toast.id} className="toast" role="status" aria-live="polite">
-          <span aria-hidden="true">🔒</span>
-          {toast.text}
+          <span className="toast__icon" aria-hidden="true">🔒</span>
+          <span className="toast__text">{toast.text}</span>
         </div>
       )}
     </div>

@@ -614,10 +614,12 @@ button {
   z-index: 950;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  max-width: calc(100vw - 28px);
-  padding: 12px 18px;
-  border-radius: 999px;
+  width: max-content;
+  max-width: min(calc(100vw - 28px), 440px);
+  padding: 11px 18px;
+  border-radius: 22px;
   border: 1px solid rgba(255, 220, 160, 0.34);
   background: rgba(16, 24, 62, 0.93);
   box-shadow:
@@ -626,29 +628,44 @@ button {
   color: #fff3dd;
   font-size: 13.5px;
   font-weight: 700;
+  line-height: 1.38;
   text-align: center;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
   pointer-events: none;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  animation:
-    toastIn 0.35s var(--ease-out) both,
-    toastOut 0.3s ease 2.45s both;
+  animation: toastLife 2.8s linear both;
 }
 
-@keyframes toastIn {
-  from {
+.toast__icon {
+  flex: none;
+  line-height: 1;
+}
+
+.toast__text {
+  min-width: 0;
+  text-wrap: balance;
+}
+
+/* Одна анимация на появление и исчезновение: в WebKit две анимации с общим transform
+   конфликтуют, и тост уезжает вправо. */
+@keyframes toastLife {
+  0% {
     opacity: 0;
     transform: translate(-50%, 14px) scale(0.96);
+    animation-timing-function: var(--ease-out);
   }
-  to {
+  12.5% {
     opacity: 1;
     transform: translate(-50%, 0) scale(1);
   }
-}
-
-@keyframes toastOut {
-  to {
+  87.5% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    animation-timing-function: ease;
+  }
+  100% {
     opacity: 0;
     transform: translate(-50%, 8px) scale(0.97);
   }
@@ -779,8 +796,9 @@ button {
   }
 
   .toast {
+    padding: 10px 14px;
+    border-radius: 20px;
     font-size: 12.5px;
-    padding: 11px 14px;
   }
 }
 
