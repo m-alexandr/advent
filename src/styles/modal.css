@@ -1,0 +1,477 @@
+/* ---------- Модальная открытка с подарком ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(3, 6, 22, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.28s ease both;
+}
+
+.modal__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow: hidden;
+  border: 1px solid rgba(255, 222, 166, 0.28);
+  border-bottom: none;
+  border-radius: 28px 28px 0 0;
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(255, 206, 120, 0.2), transparent 62%),
+    radial-gradient(70% 40% at 100% 100%, rgba(130, 100, 230, 0.2), transparent 70%),
+    linear-gradient(180deg, #1a2252 0%, #111941 50%, #0b1233 100%);
+  box-shadow:
+    0 -22px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  animation: sheetUp 0.5s var(--ease-out) both;
+}
+
+.modal__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(60% 30% at 50% 100%, rgba(255, 150, 110, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.modal__handle {
+  flex: none;
+  width: 42px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e7ecff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.2s ease,
+    transform 0.18s var(--ease-out),
+    border-color 0.2s ease;
+}
+
+.modal__close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 222, 166, 0.45);
+}
+
+.modal__close:active {
+  transform: scale(0.93);
+}
+
+.modal__scroll {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  padding: 6px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+}
+
+.modal__meta {
+  margin: 6px 0 16px;
+  color: #e8c98c;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gift-emoji {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 108px;
+  height: 108px;
+  margin: 6px auto 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 240, 200, 0.3), rgba(255, 190, 100, 0.13) 55%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 222, 160, 0.42),
+    0 0 36px rgba(255, 196, 110, 0.3),
+    inset 0 0 26px rgba(255, 210, 140, 0.16);
+}
+
+.gift-emoji__ring {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 222, 166, 0.38);
+  animation: ringSpin 28s linear infinite;
+}
+
+.gift-emoji__char {
+  font-size: 54px;
+  line-height: 1;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  animation: giftFloat 4.2s ease-in-out infinite;
+}
+
+.gift-tagline {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.gift-title {
+  margin: 0;
+  max-width: 28rem;
+  color: #fff7e6;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.gift-text {
+  max-width: 30rem;
+  margin: 14px 0 0;
+  color: #cfd8f2;
+  font-size: 15.5px;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.gift-hint {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px 17px 16px;
+  border: 1px dashed rgba(255, 219, 150, 0.5);
+  border-radius: 20px;
+  background: linear-gradient(140deg, rgba(255, 214, 138, 0.15), rgba(255, 255, 255, 0.045) 60%, rgba(120, 140, 255, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.gift-hint__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+  color: #f5d28c;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.gift-hint__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #ffe7ad, #f5bd5e);
+  box-shadow: 0 0 14px rgba(255, 200, 110, 0.35);
+  color: #2a1c06;
+}
+
+.gift-hint__text {
+  margin: 0;
+  color: #fff3dd;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.gift-finale {
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+
+.gift-finale__heart {
+  display: block;
+  margin-bottom: 6px;
+  color: #ff8e8e;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.gift-finale p {
+  margin: 0;
+  color: #ffe9d6;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.btn-gold {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe8ae 0%, #f7c261 55%, #e9a947 100%);
+  box-shadow:
+    0 12px 26px rgba(236, 170, 70, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #2b1a05;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s var(--ease-out),
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.05);
+  box-shadow:
+    0 14px 30px rgba(236, 170, 70, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-gold:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Открытка «подарок ещё готовится» ---------- */
+.modal__panel--pending {
+  border-style: dashed;
+  border-color: rgba(190, 214, 255, 0.4);
+  border-bottom: none;
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(184, 172, 255, 0.24), transparent 62%),
+    radial-gradient(70% 40% at 100% 100%, rgba(120, 160, 255, 0.2), transparent 70%),
+    linear-gradient(180deg, #1c2259 0%, #141a48 50%, #0c1236 100%);
+}
+
+.modal__panel--pending::before {
+  background: radial-gradient(60% 32% at 50% 100%, rgba(150, 170, 255, 0.14), transparent 70%);
+}
+
+.gift-emoji--pending {
+  background: radial-gradient(circle at 35% 30%, rgba(228, 234, 255, 0.3), rgba(164, 186, 255, 0.14) 55%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow:
+    0 0 0 1px rgba(196, 216, 255, 0.44),
+    0 0 36px rgba(150, 190, 255, 0.3),
+    inset 0 0 26px rgba(180, 200, 255, 0.16);
+}
+
+.gift-emoji--pending .gift-emoji__ring {
+  border-color: rgba(190, 220, 255, 0.44);
+  animation: ringSpin 22s linear infinite reverse;
+}
+
+.pending-orbit {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(255, 222, 160, 0.86);
+  border-right-color: rgba(160, 224, 255, 0.55);
+  filter: drop-shadow(0 0 6px rgba(255, 205, 130, 0.45));
+  pointer-events: none;
+  animation: ringSpin 2.8s linear infinite;
+}
+
+.gift-emoji__char.pending-sand {
+  font-size: 50px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 16px rgba(180, 200, 255, 0.35));
+  animation: sandFloat 3.2s ease-in-out infinite;
+}
+
+.pending-tagline {
+  color: #a9e6de;
+}
+
+.pending-progress {
+  width: min(250px, 78%);
+  height: 6px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.pending-progress span {
+  display: block;
+  width: 46%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    rgba(143, 230, 216, 0) 0%,
+    #9fe8dd 22%,
+    #ffe4a8 55%,
+    #c6b6ff 82%,
+    rgba(198, 182, 255, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(255, 214, 150, 0.45);
+  animation: pendingSlide 1.9s ease-in-out infinite;
+}
+
+.pending-note {
+  margin: 12px 0 0;
+  color: #9fb0dc;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Анимации ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(104%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes giftFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes sandFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+@keyframes pendingSlide {
+  from {
+    transform: translateX(-115%);
+  }
+  to {
+    transform: translateX(235%);
+  }
+}
+
+/* ---------- Десктоп: открытка по центру ---------- */
+@media (min-width: 720px) {
+  .modal {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modal__panel {
+    max-height: min(88dvh, 780px);
+    border-bottom: 1px solid rgba(255, 222, 166, 0.28);
+    border-radius: 30px;
+    animation: popIn 0.45s var(--ease-out) both;
+  }
+
+  .modal__handle {
+    display: none;
+  }
+
+  .modal__close {
+    top: 18px;
+    right: 18px;
+  }
+
+  .modal__scroll {
+    padding: 34px 36px 30px;
+  }
+
+  .modal__meta {
+    margin-top: 4px;
+    margin-bottom: 18px;
+  }
+
+  .gift-emoji {
+    width: 116px;
+    height: 116px;
+    margin-bottom: 22px;
+  }
+
+  .gift-emoji__char {
+    font-size: 58px;
+  }
+
+  .gift-text {
+    font-size: 16px;
+  }
+
+  .gift-hint {
+    margin-top: 24px;
+    padding: 17px 20px;
+  }
+}

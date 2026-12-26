@@ -1,0 +1,637 @@
+/* ---------- Окошки календаря ---------- */
+.door-wrap {
+  display: flex;
+  min-width: 0;
+  animation: doorIn 0.65s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms + 140ms);
+}
+
+.door-wrap--final {
+  grid-column: span var(--final-span, 2);
+}
+
+.door {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1.08;
+  margin: 0;
+  padding: 12px 12px 11px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 22px;
+  border: 1px solid rgba(190, 205, 255, 0.16);
+  background: linear-gradient(160deg, rgba(130, 150, 230, 0.15), rgba(28, 38, 86, 0.5) 50%, rgba(12, 18, 48, 0.58));
+  box-shadow:
+    0 12px 30px rgba(2, 5, 20, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #e9eeff;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    transform 0.22s var(--ease-out),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+}
+
+.door--final {
+  aspect-ratio: var(--final-ratio, 1.95 / 1);
+  padding: 13px 16px 12px;
+  border-radius: 24px;
+}
+
+.door--final::before {
+  content: '✦';
+  position: absolute;
+  right: 14px;
+  bottom: 2px;
+  z-index: 0;
+  color: rgba(255, 226, 170, 0.07);
+  font-size: 64px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.door__shine {
+  position: absolute;
+  top: -60%;
+  left: -35%;
+  z-index: 0;
+  width: 42%;
+  height: 220%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  opacity: 0;
+  transform: translateX(460%) rotate(22deg);
+  pointer-events: none;
+}
+
+.door__top,
+.door__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.door__labels {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.door__label {
+  color: #9fadd8;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.door__today,
+.door__final-tag {
+  padding: 3px 6px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.door__today {
+  color: #3c2608;
+  background: linear-gradient(160deg, #ffecb6, #ffc869);
+  box-shadow: 0 0 12px rgba(255, 200, 100, 0.5);
+}
+
+.door__final-tag {
+  color: var(--gold-light);
+  background: rgba(255, 214, 138, 0.14);
+  border: 1px solid rgba(255, 214, 138, 0.35);
+}
+
+.door__status {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  color: #9fadd8;
+}
+
+.door__center {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 0;
+  padding: 2px 0;
+}
+
+.door__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 12.4vw, 4rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.door__emoji {
+  display: block;
+  font-size: clamp(2.5rem, 10.5vw, 3.45rem);
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+  animation: emojiFloat 3.8s ease-in-out infinite;
+}
+
+.door--final .door__num {
+  font-size: clamp(3.1rem, 13vw, 4.4rem);
+}
+
+.door--final .door__emoji {
+  font-size: clamp(2.7rem, 11.5vw, 3.9rem);
+}
+
+.door__bottom {
+  gap: 4px;
+}
+
+.door__date {
+  color: #a9b6dc;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.door__action {
+  color: #c9d5f6;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* ---------- Запертое окошко ---------- */
+.door--locked {
+  color: rgba(215, 226, 255, 0.5);
+  border-color: rgba(185, 200, 255, 0.13);
+  background:
+    radial-gradient(100% 80% at 82% 0%, rgba(170, 190, 255, 0.12), transparent 55%),
+    linear-gradient(160deg, rgba(112, 130, 205, 0.13), rgba(20, 28, 68, 0.46) 55%, rgba(10, 15, 40, 0.56));
+  box-shadow:
+    0 10px 26px rgba(2, 5, 20, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  cursor: not-allowed;
+}
+
+.door--locked .door__num {
+  color: rgba(206, 220, 255, 0.36);
+  text-shadow: 0 2px 14px rgba(130, 160, 255, 0.14);
+}
+
+.door--locked .door__label,
+.door--locked .door__date,
+.door--locked .door__action {
+  color: #8795c0;
+}
+
+.door--locked .door__status {
+  background: rgba(255, 255, 255, 0.045);
+  color: #7f8db8;
+}
+
+/* ---------- Доступное окошко (пропущенный день) ---------- */
+.door--available {
+  border-color: rgba(170, 226, 255, 0.34);
+  background:
+    radial-gradient(110% 80% at 50% 0%, rgba(143, 230, 216, 0.16), transparent 58%),
+    linear-gradient(158deg, rgba(70, 104, 190, 0.34), rgba(36, 46, 106, 0.62) 52%, rgba(18, 24, 62, 0.66));
+  box-shadow:
+    0 14px 34px rgba(2, 5, 20, 0.38),
+    0 0 24px rgba(120, 190, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.door--available .door__num {
+  color: #f4f7ff;
+  text-shadow: 0 3px 18px rgba(140, 190, 255, 0.38);
+}
+
+.door--available .door__label {
+  color: #b8c8ee;
+}
+
+.door--available .door__status {
+  color: #bfe8ff;
+  background: rgba(150, 210, 255, 0.13);
+}
+
+.door--available .door__date {
+  color: #b9c7ea;
+}
+
+.door--available .door__action {
+  color: #9fe8dd;
+}
+
+.door--available .door__shine {
+  opacity: 0.75;
+  animation: shineSweep 4.6s ease-in-out 1.6s infinite;
+}
+
+/* ---------- Окошко, которое ещё готовится (isReady: true) ---------- */
+.door--preparing {
+  border-style: dashed;
+  border-color: rgba(190, 214, 255, 0.46);
+  background:
+    radial-gradient(110% 86% at 50% 0%, rgba(200, 186, 255, 0.24), transparent 58%),
+    linear-gradient(156deg, rgba(96, 110, 200, 0.36), rgba(48, 60, 134, 0.58) 52%, rgba(22, 34, 86, 0.66));
+  box-shadow:
+    0 14px 34px rgba(2, 5, 20, 0.38),
+    0 0 24px rgba(160, 185, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.door--preparing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(86% 72% at 50% 0%, rgba(204, 196, 255, 0.3), transparent 64%);
+  opacity: 0.4;
+  pointer-events: none;
+  animation: preparingPulse 3.4s ease-in-out infinite;
+}
+
+.door--preparing .door__label {
+  color: #cbc4f4;
+}
+
+.door--preparing .door__date {
+  color: #bcc5ec;
+}
+
+.door--preparing .door__action {
+  color: #b6efe5;
+}
+
+.door--preparing .door__num {
+  background: linear-gradient(180deg, #f8f4ff 0%, #dcd0ff 58%, #b5a3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 16px rgba(150, 140, 255, 0.42));
+}
+
+.door--preparing .door__status {
+  background: rgba(190, 212, 255, 0.15);
+  color: #e3ecff;
+  box-shadow: 0 0 12px rgba(155, 195, 255, 0.24);
+}
+
+.door--preparing .door__status svg {
+  animation: hourglassFlip 3.8s ease-in-out infinite;
+}
+
+.door--preparing .door__shine {
+  background: linear-gradient(90deg, transparent, rgba(224, 232, 255, 0.36), transparent);
+  opacity: 0.6;
+  animation: shineSweep 5.4s ease-in-out 1.4s infinite;
+}
+
+/* ---------- Сегодняшнее окошко ---------- */
+.door--today {
+  border-color: rgba(255, 222, 150, 0.78);
+  background:
+    radial-gradient(120% 92% at 50% 0%, rgba(255, 240, 190, 0.32), transparent 56%),
+    linear-gradient(155deg, rgba(255, 205, 120, 0.32) 0%, rgba(255, 128, 106, 0.19) 42%, rgba(86, 50, 122, 0.56) 100%);
+  box-shadow:
+    0 16px 40px rgba(2, 5, 20, 0.42),
+    0 0 24px rgba(255, 196, 100, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #fff7e6;
+  animation: todayGlow 3.4s ease-in-out infinite;
+}
+
+.door--today .door__label {
+  color: #ffe6bd;
+}
+
+.door--today .door__date {
+  color: #ffe9c8;
+}
+
+.door--today .door__action {
+  color: #fff3d6;
+}
+
+.door--today .door__status {
+  color: #3a2408;
+  background: linear-gradient(150deg, #ffe7ad, #ffc15e);
+  box-shadow: 0 0 14px rgba(255, 200, 110, 0.6);
+}
+
+.door--today .door__status svg {
+  animation: sparklePulse 2.3s ease-in-out infinite;
+}
+
+.door--today .door__num {
+  background: linear-gradient(180deg, #fffdf5 0%, #ffe4ab 62%, #ffc46d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 16px rgba(255, 160, 70, 0.42));
+}
+
+.door--today .door__shine {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  opacity: 0.9;
+  animation: shineSweep 4.2s ease-in-out 1.3s infinite;
+}
+
+/* ---------- Уже открытое окошко ---------- */
+.door--opened {
+  border-color: rgba(255, 220, 160, 0.3);
+  background:
+    radial-gradient(100% 82% at 50% 0%, rgba(255, 222, 150, 0.17), transparent 60%),
+    linear-gradient(160deg, rgba(86, 106, 176, 0.32), rgba(34, 44, 98, 0.58) 55%, rgba(16, 22, 54, 0.62));
+  box-shadow:
+    0 12px 30px rgba(2, 5, 20, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #f6ecd8;
+}
+
+.door--opened .door__label {
+  color: #c9b58f;
+}
+
+.door--opened .door__date {
+  color: #c7bda8;
+}
+
+.door--opened .door__action {
+  color: #f0cd8c;
+}
+
+.door--opened .door__status {
+  color: #23190a;
+  background: linear-gradient(150deg, #ffe6a6, #f3b95c);
+  box-shadow: 0 0 12px rgba(255, 200, 110, 0.35);
+}
+
+/* ---------- Взаимодействие ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .door--available:hover,
+  .door--preparing:hover,
+  .door--today:hover,
+  .door--opened:hover {
+    transform: translateY(-4px);
+  }
+
+  .door--available:hover {
+    border-color: rgba(190, 235, 255, 0.6);
+    box-shadow:
+      0 20px 42px rgba(2, 5, 20, 0.45),
+      0 0 30px rgba(150, 205, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .door--preparing:hover {
+    border-color: rgba(214, 228, 255, 0.74);
+    box-shadow:
+      0 20px 42px rgba(2, 5, 20, 0.45),
+      0 0 30px rgba(176, 196, 255, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .door--opened:hover {
+    border-color: rgba(255, 226, 166, 0.55);
+    box-shadow:
+      0 18px 38px rgba(2, 5, 20, 0.4),
+      0 0 24px rgba(255, 200, 120, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .door--locked:hover {
+    border-color: rgba(200, 212, 255, 0.25);
+  }
+}
+
+.door--available:active,
+.door--preparing:active,
+.door--today:active,
+.door--opened:active {
+  transform: translateY(-1px) scale(0.985);
+}
+
+.door--shake {
+  animation: doorShake 0.55s ease-in-out both;
+}
+
+/* ---------- Анимации ---------- */
+@keyframes doorIn {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes preparingPulse {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes hourglassFlip {
+  0%,
+  30% {
+    transform: rotate(0deg);
+  }
+  50%,
+  80% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes todayGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 16px 40px rgba(2, 5, 20, 0.42),
+      0 0 22px rgba(255, 196, 100, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+  50% {
+    box-shadow:
+      0 20px 46px rgba(2, 5, 20, 0.46),
+      0 0 36px rgba(255, 196, 100, 0.52),
+      0 0 72px rgba(255, 150, 100, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-160%) rotate(22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  45% {
+    transform: translateX(460%) rotate(22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(460%) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.9) rotate(-8deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+@keyframes emojiFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes doorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-7px) rotate(-1.2deg);
+  }
+  30% {
+    transform: translateX(6px) rotate(1deg);
+  }
+  45% {
+    transform: translateX(-5px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@media (min-width: 760px) {
+  .door-wrap--final {
+    grid-column: span var(--final-span-wide, 2);
+  }
+
+  .door {
+    padding: 14px 14px 13px;
+    border-radius: 24px;
+  }
+
+  .door--final {
+    padding: 15px 18px 14px;
+    border-radius: 26px;
+  }
+
+  .door__label {
+    font-size: 10px;
+  }
+
+  .door__date {
+    font-size: 12px;
+  }
+
+  .door__action {
+    font-size: 11.5px;
+  }
+
+  .door__status {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 359px) {
+  .door {
+    padding: 10px 10px 9px;
+    border-radius: 19px;
+  }
+
+  .door__label {
+    letter-spacing: 0.1em;
+    font-size: 9px;
+  }
+
+  .door__date {
+    font-size: 10px;
+  }
+
+  .door__action {
+    font-size: 9.5px;
+  }
+
+  .door__today,
+  .door__final-tag {
+    padding: 2px 5px;
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door--today {
+    box-shadow:
+      0 16px 40px rgba(2, 5, 20, 0.42),
+      0 0 28px rgba(255, 196, 100, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  }
+}
